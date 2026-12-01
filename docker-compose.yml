@@ -1,0 +1,5 @@
+services:
+  game:
+    build: .
+    ports:
+      - "127.0.0.1:${FREIGHT_PORT:-8046}:80"
