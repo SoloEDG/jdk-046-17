@@ -100,3 +100,71 @@ button.primary:hover:not(:disabled) { background: #bdffda; }
   .range-grid { column-gap: 12px; }
 }
 
+/* ===== 光讯观测（视点 + 有限光速 + 运动遮挡扫查） ===== */
+.light-panel .panel-head h2 svg { color: #8dc8e0; }
+.light-load-btn { min-height: 28px !important; padding: 4px 8px !important; font-size: 11px !important; gap: 5px; }
+.load-check { width: 100%; margin-top: 10px; }
+.light-hint { margin: 8px 0 0; font-size: 11px; line-height: 1.55; color: #93a8a4; }
+.view-segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 3px; background: #0f181b; border: 1px solid #2b3a37; border-radius: 6px; margin-bottom: 10px; }
+.view-segments button { min-height: 30px; padding: 4px 2px; font-size: 11.5px; gap: 4px; border-color: transparent; background: transparent; color: #9fb2b0; border-radius: 4px; }
+.view-segments button:hover:not(:disabled) { background: #1d2b28; border-color: #344340; }
+.view-segments button.active { background: #24403a; color: #a9ecd0; border-color: #4d8a72; font-weight: 700; }
+.check-verdict { border: 1px solid #3a5149; background: rgba(134, 215, 174, .06); border-radius: 6px; padding: 9px 10px; }
+.check-verdict.fail { border-color: #6e4138; background: rgba(233, 157, 142, .07); }
+.verdict-head { display: flex; align-items: center; gap: 6px; color: #a3e3c4; font-size: 12px; }
+.check-verdict.fail .verdict-head { color: #f0a998; }
+.verdict-head .meta { margin-left: auto; font-size: 10px; }
+.check-items { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.check-items li { display: flex; gap: 7px; align-items: flex-start; font-size: 11.5px; }
+.check-icon { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 1px; display: grid; place-items: center; border-radius: 50%; }
+.check-items li.ok .check-icon { background: rgba(134, 215, 174, .18); color: #86d7ae; }
+.check-items li.bad .check-icon { background: rgba(233, 157, 142, .18); color: #e99d8e; }
+.check-label { color: #dce8e4; font-weight: 600; line-height: 1.35; }
+.check-detail { color: #9db3ae; font-size: 10.5px; line-height: 1.5; margin-top: 1px; font-variant-numeric: tabular-nums; }
+.graze-seek { width: 100%; margin-top: 9px; min-height: 31px; font-size: 11.5px; font-weight: 700; color: #f2c887; border-color: rgba(233, 184, 104, .55); background: rgba(233, 184, 104, .12); }
+.graze-seek:hover:not(:disabled) { background: rgba(233, 184, 104, .22); border-color: #e9b868; }
+.light-readout { display: grid; gap: 9px; margin-top: 12px; }
+.readout-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #b0c2bd; font-size: 11px; }
+.readout-caption > span:first-child { display: inline-flex; align-items: center; gap: 5px; }
+.readout-caption svg { color: #e9b868; }
+.flash-group { display: grid; gap: 6px; border: 1px solid #2a3936; background: #141d1f; border-radius: 6px; padding: 8px; }
+.flash-group-title { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #f0e2c2; }
+.flash-group-title svg { color: #e9b868; }
+.flash-time { margin-left: auto; font-size: 10.5px; font-weight: 500; color: #e9b868; font-variant-numeric: tabular-nums; }
+.light-row { display: grid; gap: 6px; border: 1px solid #2c3a38; border-left: 2px solid #3d4f4a; background: #1b2628; border-radius: 5px; padding: 7px 8px; cursor: pointer; transition: border-color .12s ease, background .12s ease; }
+.light-row:hover { border-color: #4d6a61; background: #1f2c2e; }
+.light-row.active { border-color: #86d7ae; border-left-color: #86d7ae; box-shadow: 0 0 0 1px rgba(134, 215, 174, .25); }
+.light-row.blocked { border-left-color: #e99d8e; }
+.light-row.graze { border-left-color: #e9b868; }
+.light-row-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.observer-name { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; min-width: 0; }
+.observer-name i { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+.observer-name small { color: #8fa5a1; font-size: 10px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status-badge { flex: 0 0 auto; font-size: 10px; line-height: 1; padding: 3px 7px; border-radius: 999px; border: 1px solid; font-weight: 700; }
+.status-badge.clear { color: #86d7ae; border-color: rgba(134, 215, 174, .5); background: rgba(134, 215, 174, .1); }
+.status-badge.graze { color: #f2c887; border-color: rgba(233, 184, 104, .55); background: rgba(233, 184, 104, .12); }
+.status-badge.blocked { color: #f0a998; border-color: rgba(233, 157, 142, .55); background: rgba(233, 157, 142, .12); }
+.tick-pair { display: flex; align-items: stretch; gap: 5px; }
+.tick-chip { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 0; padding: 4px 7px; border-radius: 4px; background: #0f181b; border: 1px solid #33423e; }
+.tick-chip:hover:not(:disabled) { background: #162225; }
+.tick-kind { display: inline-flex; align-items: center; gap: 3px; font-size: 9.5px; color: #9fb2b0; white-space: nowrap; }
+.tick-chip strong { font-size: 12.5px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tick-chip.emission { border-color: rgba(242, 200, 135, .45); }
+.tick-chip.emission .tick-kind { color: #e9b868; }
+.tick-chip.emission strong { color: #f2c887; }
+.tick-link { align-self: center; color: #7d918d; font-size: 12px; }
+.travel-delay { align-self: center; flex: 0 0 auto; font-size: 10px; color: #9fb2b0; font-variant-numeric: tabular-nums; }
+.light-row-detail { display: grid; gap: 4px; font-size: 10.5px; line-height: 1.55; color: #a9bcb8; }
+.phase-tag { justify-self: start; font-size: 9.5px; line-height: 1; padding: 3px 6px; border-radius: 3px; background: #22323a; color: #9fd0e0; font-variant-numeric: tabular-nums; }
+.phase-tag.arrived { background: rgba(134, 215, 174, .14); color: #86d7ae; }
+.inline-seek { display: inline; min-height: 0; padding: 0; margin-left: 5px; border: 0; background: transparent; color: #86d7ae; font-size: 10.5px; text-decoration: underline; cursor: pointer; }
+.inline-seek:hover { color: #bdffda; background: transparent; border-color: transparent; }
+.light-method { margin: 10px 0 0; font-size: 10.5px; line-height: 1.65; color: #829894; }
+.event.flash-event { border-color: rgba(233, 184, 104, .45); }
+.event.flash-event span { color: #f2c887; }
+.flash-dot { width: 6px; height: 6px; border-radius: 50%; background: #f2c887; box-shadow: 0 0 6px rgba(242, 200, 135, .8); margin-left: auto; flex: 0 0 auto; }
+@media (max-width: 640px) {
+  .observer-name small { display: none; }
+  .view-segments button { font-size: 10.5px; }
+}
+

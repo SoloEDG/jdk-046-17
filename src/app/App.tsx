@@ -1,10 +1,14 @@
+import { useMemo, useState } from 'react';
 import { Fuel, Orbit, RotateCcw } from 'lucide-react';
 import { round } from '../shared/geometry';
+import { analyzeScenario } from '../shared/light';
 import { CargoPanel } from '../features/cargo';
 import { FUEL_CAPACITY, PlanPanel } from '../features/maneuvers';
 import { OrbitPanel, port, portState } from '../features/orbits';
 import { OrdersPanel } from '../features/orders';
-import { ReplayPanel, sampleVoyage } from '../features/replay';
+import { ReplayPanel, sampleVoyage, startTime, endTime } from '../features/replay';
+import { LightPanel } from '../features/light';
+import type { LightCanvasState, LightViewMode } from '../features/light';
 import { useFreight } from './useFreight';
 
 export function App() {
@@ -18,6 +22,24 @@ export function App() {
   };
   const trail = voyage ? [...voyage.frames.filter(point => point.time < time), frame] : (forecast?.frames ?? []);
   const state = flight ? '航行中' : reviewing ? '航程回放' : '停泊中';
+
+  const [lightView, setLightView] = useState<LightViewMode>('overview');
+  const [lightFocus, setLightFocus] = useState<string | null>(null);
+  const lightAnalysis = useMemo(
+    () => (voyage?.light ? analyzeScenario(voyage.light) : null),
+    [voyage],
+  );
+  const lightState: LightCanvasState | undefined = voyage?.light && lightAnalysis
+    ? {
+      scenario: voyage.light,
+      analysis: lightAnalysis,
+      view: lightView,
+      focus: lightFocus,
+      spanStart: startTime(voyage),
+      spanEnd: endTime(voyage),
+    }
+    : undefined;
+
   return <main className="workspace">
     <header className="top">
       <div className="brand"><Orbit size={30} /><div><span>ORBITAL FREIGHT</span><h1>远星邮航</h1></div></div>
@@ -32,7 +54,7 @@ export function App() {
     <div className="grid">
       <div className="column">
         <OrbitPanel mode={state} time={time} target={voyage?.order.target ?? session.order?.target ?? null}
-          ship={frame} trail={trail} forecast={!voyage} />
+          ship={frame} trail={trail} forecast={!voyage} light={lightState} />
         <PlanPanel order={session.order} plan={session.plan} forecast={forecast} locked={Boolean(flight)}
           onPlan={game.plan} onSuggest={game.suggest} onLaunch={game.launch} />
       </div>
@@ -42,6 +64,9 @@ export function App() {
         <CargoPanel ids={session.cargoIds} order={session.order} locked={Boolean(flight)} onToggle={game.cargo} />
         <ReplayPanel voyage={session.archive} cursor={cursor} playing={game.playing} locked={Boolean(flight)}
           onSeek={game.seek} onPlay={game.play} />
+        <LightPanel voyage={session.archive} time={time} view={lightView} focus={lightFocus}
+          locked={Boolean(flight)} onViewChange={setLightView} onFocusChange={setLightFocus}
+          onSeek={game.seek} onLoadCheck={game.loadLightCheck} />
       </aside>
     </div>
   </main>;

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Contract, FlightPlan, Voyage } from '../shared/document';
 import { shipMass } from '../features/cargo';
 import { choosePlan, simulateVoyage } from '../features/maneuvers';
+import { createLightCheckVoyage } from '../features/light';
 import { endTime, playbackTime, startTime } from '../features/replay';
 import { bookOrder, changeCargo, dockAndSettle, initialSession, refuel } from './operations';
 
@@ -81,6 +82,13 @@ export function useFreight() {
       setFlight(forecast);
     },
     seek,
+    loadLightCheck: () => {
+      if (flight) return;
+      setPlaying(false);
+      const check = createLightCheckVoyage();
+      setSession(current => ({ ...current, archive: check }));
+      setCursor(startTime(check));
+    },
     play: () => {
       if (!session.archive || flight) return;
       if (cursor === null || cursor >= endTime(session.archive)) setCursor(startTime(session.archive));
